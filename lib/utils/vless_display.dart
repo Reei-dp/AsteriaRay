@@ -144,22 +144,19 @@ SubscriptionNodeDisplay subscriptionNodeDisplayFor(VlessProfile profile) {
   return SubscriptionNodeDisplay(flag: flag, title: title);
 }
 
-/// Rebuilds [baseTitle] as «`<country>` (АВТО)[ #N] 🔥» for the cascade exit [country].
-/// The name is replaced with the exit country; «(АВТО)» is always present (added when
-/// the source name lacked it, e.g. whitelist nodes named «Обход белых списков»); the
-/// feed's «#N» and the SelfSteal «🔥» marker are preserved when present.
+/// Replaces the country word(s) in [baseTitle] (e.g. «Россия (АВТО) #1 🔥») with the
+/// display name for [country], preserving the «(АВТО) #N 🔥» suffix the feed adds.
 String _withCountryTitle(String baseTitle, String country) {
   final countryTitle = countryTitleRu(country);
   if (countryTitle.isEmpty) return baseTitle;
+  final m = RegExp(r'^(.*?)\s*\((АВТО|AUTO)\b.*$').firstMatch(baseTitle);
+  if (m != null) {
+    final suffix = baseTitle.substring(m.start);
+    return '$countryTitle $suffix';
+  }
   final noFlag = _stripAllFlagPairs(baseTitle).trim();
-  final hasAuto = RegExp(r'\((АВТО|AUTO)\)').hasMatch(noFlag);
-  final hasFire = noFlag.contains('🔥');
-  final num = RegExp(r'#(\d+)').firstMatch(noFlag)?.group(1);
-  final buf = StringBuffer(countryTitle);
-  if (!hasAuto) buf.write(' (АВТО)');
-  if (num != null) buf.write(' #$num');
-  if (hasFire) buf.write(' 🔥');
-  return buf.toString();
+  if (noFlag.isEmpty) return '$countryTitle ${baseTitle.trim()}'.trim();
+  return countryTitle;
 }
 
 /// EN country name (as emitted by the backend, e.g. "Germany") → RU display name.
