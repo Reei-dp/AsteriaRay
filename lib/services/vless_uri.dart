@@ -29,6 +29,10 @@ class ParsedVlessUri {
   /// XHTTP nested options (merged into [xhttpSettings.extra] in Xray JSON).
   final Map<String, dynamic>? xhttpExtra;
   final String? remark;
+  /// Country whose flag to show (cascade entry). From the `ec=` query param.
+  final String? flagCountry;
+  /// Country whose name to show as the title (cascade exit). From the `ct=` query param.
+  final String? titleCountry;
 
   ParsedVlessUri({
     required this.id,
@@ -51,6 +55,8 @@ class ParsedVlessUri {
     this.xhttpMode,
     this.xhttpExtra,
     this.remark,
+    this.flagCountry,
+    this.titleCountry,
   });
 }
 
@@ -141,6 +147,8 @@ ParsedVlessUri parseVlessUri(String raw) {
     xhttpMode: params['mode'],
     xhttpExtra: parseXhttpExtraParam(params['extra']),
     remark: decodedFragment,
+    flagCountry: params['ec'],
+    titleCountry: params['ct'],
   );
 }
 

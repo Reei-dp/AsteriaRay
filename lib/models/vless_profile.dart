@@ -27,6 +27,10 @@ class VlessProfile {
   /// Merged into Xray `xhttpSettings.extra` (from URI `extra=` or storage).
   final Map<String, dynamic>? xhttpExtra;
   final String? remark;
+  /// Country whose flag to render (cascade entry). From the `ec=` query param.
+  final String? flagCountry;
+  /// Country whose name to render as the title (cascade exit). From the `ct=` query param.
+  final String? titleCountry;
   /// Parent subscription UUID (from sub URL), if imported via subscription feed.
   final String? subscriptionId;
   /// Stable node key within subscription (`uuid@host:port`).
@@ -55,6 +59,8 @@ class VlessProfile {
     this.xhttpMode,
     this.xhttpExtra,
     this.remark,
+    this.flagCountry,
+    this.titleCountry,
     this.subscriptionId,
     this.subscriptionNodeKey,
     this.allowInsecure = false,
@@ -81,6 +87,8 @@ class VlessProfile {
     String? xhttpMode,
     Map<String, dynamic>? xhttpExtra,
     String? remark,
+    String? flagCountry,
+    String? titleCountry,
     String? subscriptionId,
     String? subscriptionNodeKey,
     bool? allowInsecure,
@@ -106,6 +114,8 @@ class VlessProfile {
       xhttpMode: xhttpMode ?? this.xhttpMode,
       xhttpExtra: xhttpExtra ?? this.xhttpExtra,
       remark: remark ?? this.remark,
+      flagCountry: flagCountry ?? this.flagCountry,
+      titleCountry: titleCountry ?? this.titleCountry,
       subscriptionId: subscriptionId ?? this.subscriptionId,
       subscriptionNodeKey: subscriptionNodeKey ?? this.subscriptionNodeKey,
       allowInsecure: allowInsecure ?? this.allowInsecure,
@@ -135,6 +145,8 @@ class VlessProfile {
       if (xhttpMode != null) 'xhttpMode': xhttpMode,
       if (xhttpExtra != null && xhttpExtra!.isNotEmpty) 'xhttpExtra': xhttpExtra,
       'remark': remark,
+      if (flagCountry != null) 'flagCountry': flagCountry,
+      if (titleCountry != null) 'titleCountry': titleCountry,
       if (subscriptionId != null) 'subscriptionId': subscriptionId,
       if (subscriptionNodeKey != null) 'subscriptionNodeKey': subscriptionNodeKey,
       if (allowInsecure) 'allowInsecure': allowInsecure,
@@ -163,6 +175,8 @@ class VlessProfile {
       xhttpMode: map['xhttpMode'] as String?,
       xhttpExtra: _xhttpExtraFromMap(map['xhttpExtra']),
       remark: map['remark'] as String?,
+      flagCountry: map['flagCountry'] as String?,
+      titleCountry: map['titleCountry'] as String?,
       subscriptionId: map['subscriptionId'] as String?,
       subscriptionNodeKey: map['subscriptionNodeKey'] as String?,
       allowInsecure: map['allowInsecure'] as bool? ?? false,
@@ -225,6 +239,8 @@ class VlessProfile {
       xhttpMode: (xm == null || xm.isEmpty) ? null : xm,
       xhttpExtra: parsed.xhttpExtra,
       remark: parsed.remark,
+      flagCountry: parsed.flagCountry,
+      titleCountry: parsed.titleCountry,
     );
   }
 
@@ -248,6 +264,8 @@ class VlessProfile {
     if (realitySpiderX != null && realitySpiderX!.trim().isNotEmpty) {
       query['spx'] = realitySpiderX!.trim();
     }
+    if (flagCountry?.isNotEmpty ?? false) query['ec'] = flagCountry!;
+    if (titleCountry?.isNotEmpty ?? false) query['ct'] = titleCountry!;
     if (transport == VlessTransport.xhttp) {
       if (xhttpMode != null && xhttpMode!.trim().isNotEmpty) {
         query['mode'] = xhttpMode!.trim();

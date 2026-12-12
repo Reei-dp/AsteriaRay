@@ -352,7 +352,7 @@ class _SubscriptionNodeRow extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final p = profile.profile;
-    final display = subscriptionNodeDisplay(p.name);
+    final display = subscriptionNodeDisplayFor(p);
     final subtitle = vlessProtocolLabel(p);
 
     return Column(
@@ -484,7 +484,7 @@ class SubscriptionNodeCard extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final p = profile.profile;
-    final display = subscriptionNodeDisplay(p.name);
+    final display = subscriptionNodeDisplayFor(p);
     final subtitle = vlessProtocolLabel(p);
 
     return Padding(
