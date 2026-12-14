@@ -1,8 +1,11 @@
 name: Release
 
-# Release is manual only (Actions → Release → Run workflow). Version bump still runs on merged PRs (version-bump.yml).
+# Platform builds run on PRs (CI) and on manual dispatch. The release + AUR
+# publish jobs only run on workflow_dispatch. Version bump still runs on merged
+# PRs (version-bump.yml).
 on:
   workflow_dispatch:
+  pull_request:
 
 jobs:
   build-android:
@@ -183,6 +186,7 @@ jobs:
 
   release:
     needs: [build-android, build-linux, build-windows]
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ needs.build-android.outputs.version }}
