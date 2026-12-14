@@ -7,7 +7,8 @@ plugins {
 
 android {
     namespace = "vpn.asteria.com"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler_android 14.x compiles against SDK 37; keep the app at or above it.
+    compileSdk = maxOf(37, flutter.compileSdkVersion)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
