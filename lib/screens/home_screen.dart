@@ -229,13 +229,14 @@ class HomeScreen extends StatelessWidget {
   }
 
   Future<void> _importFromFile(BuildContext context) async {
-    final result = await FilePicker.platform.pickFiles(
+    // file_picker 12+: pickFiles is static and returns List<PlatformFile> (empty on cancel).
+    final files = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['txt', 'conf', 'json'],
     );
     if (!context.mounted) return;
-    if (result == null || result.files.isEmpty) return;
-    final file = result.files.first;
+    if (files.isEmpty) return;
+    final file = files.first;
     final path = file.path;
     if (path == null) {
       AcrylicToast.show(context, context.l10n.fileReadError, icon: Icons.error_outline_rounded, isError: true);
@@ -317,9 +318,13 @@ class HomeScreen extends StatelessWidget {
     }
     switch (active) {
       case VlessStoredVpnProfile(:final profile):
-        await Share.share(profile.toUri(), subject: profile.name);
+        await SharePlus.instance.share(
+          ShareParams(text: profile.toUri(), subject: profile.name),
+        );
       case AmneziaWgStoredVpnProfile(:final profile):
-        await Share.share(profile.conf, subject: profile.name);
+        await SharePlus.instance.share(
+          ShareParams(text: profile.conf, subject: profile.name),
+        );
     }
   }
 
